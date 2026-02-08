@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زهرتي 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  animation: fade 1s ease;
+}
+
+.page.active { display: flex; }
+
+.white { background: #ffffff; }
+.pink  { background: #ffe4f0; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.name {
+  font-size: 22px;
+  color: #e91e63;
+  margin-bottom: 10px;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+h1 { color: #d81b60; }
+p  { color: #555; font-size: 18px; max-width: 650px; }
+
+button {
+  background: #ff7eb9;
+  border: none;
+  padding: 12px 28px;
+  margin: 10px;
+  border-radius: 30px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+button.no {
+  background: #ccc;
+  color: #444;
+}
+
+/* قلوب */
+.hearts span {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* نافذة */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 صوت قلب -->
+<audio id="heartSound" autoplay>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c8c7c2e7a.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎵 موسيقى Jungkook -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/28/audio_9c2b7c5f5f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts"></div>
+
+<!-- الصفحة الأولى -->
+<div class="page white active" id="page1">
+  <div class="name">زهرتي 🌷</div>
+  <h1>إلى أجمل شخص دخل حياتي 💕</h1>
+  <p>تحبيني؟</p>
+  <button onclick="playAll(); goToPage(2)">أي 💗</button>
+  <button class="no" id="noBtn" onclick="playAll(); noLove()">لا 🙈</button>
+</div>
+
+<!-- الصفحة الثانية -->
+<div class="page pink" id="page2">
+  <div class="name">زهرتي 🌷</div>
+  <h1>اني هم أحبچ يـ ملاكي الصالح 😚</h1>
+  <button onclick="playAll(); goToPage(3)">🎁 مفاجأة عنونة</button>
+</div>
+
+<!-- الصفحة الثالثة -->
+<div class="page white" id="page3">
+  <div class="name">زهرتي 🌷</div>
+  <p>
+    أحبچ أني يروحي 💗 أحبچ أني يگلبي وعمري أنت  
+    أحبچ يا أغلى شي بـ الدنيا  
+    حبيبچ يعشقچ والله  
+    وهاي هدية عنونة مني  
+    وماكو شي يستاهل تضوج عليه عيونچ الحلوة  
+    أحبك وأموت عليك وعشق عشقي أنت  
+    الله يديمنا سوا إن شاء الله 😚🫂
+  </p>
+</div>
+
+<!-- نافذة -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>🐱 هيلو كيتي</h3>
+    <p id="modalText"></p>
+    <button onclick="closeModal()">حاضر 😅</button>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+const heart = document.getElementById('heartSound');
+const music = document.getElementById('bgMusic');
+
+/* إعداد الأصوات */
+heart.volume = 0.25;
+music.volume = 0.12;
+
+/* تشغيل الكل (لضمان يشتغل بأي متصفح) */
+function playAll(){
+  heart.currentTime = 0;
+  heart.play().catch(()=>{});
+  music.play().catch(()=>{});
+}
+
+function goToPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+
+function noLove(){
+  noCount++;
+  const modal = document.getElementById('modal');
+  const text  = document.getElementById('modalText');
+
+  if(noCount === 1){
+    text.innerText = 'هيلو كيتي زعلانة شوية 🐱💔';
+  } else {
+    text.innerText = 'غصبن عليچ تحبيني 😤💗';
+    document.getElementById('noBtn').style.display = 'none';
+  }
+  modal.style.display = 'flex';
+}
+
+function closeModal(){
+  document.getElementById('modal').style.display = 'none';
+}
+
+/* قلوب */
+const hearts = document.querySelector('.hearts');
+setInterval(()=>{
+  const h = document.createElement('span');
+  h.innerText = '💗';
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.animationDuration = (4 + Math.random()*3) + 's';
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},250);
+
+/* محاولة تشغيل تلقائي عند الدخول */
+window.onload = () => {
+  playAll();
+};
+</script>
+
+</body>
+</html>
